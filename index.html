@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pudim.com.br - A Lenda da Internet Brasileira</title>
+  <meta name="description" content="O clássico pudim.com.br, agora com visual moderno, história e curiosidades sobre a sobremesa mais amada do Brasil.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary: #c86d11;
+      --primary-hover: #a35409;
+      --accent: #f8b334;
+      --bg-gradient: linear-gradient(135deg, #fffcf7 0%, #fef4e2 100%);
+      --surface: #ffffff;
+      --text-main: #2c1e16;
+      --text-muted: #6e5849;
+      --border-color: #f1e2d0;
+      --shadow-sm: 0 4px 20px rgba(200, 109, 17, 0.08);
+      --shadow-lg: 0 12px 32px rgba(200, 109, 17, 0.15);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 800px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(248, 179, 52, 0.2);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      margin-bottom: 0.8rem;
+      border: 1px solid rgba(200, 109, 17, 0.2);
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+      text-transform: lowercase;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      margin-top: 0.3rem;
+    }
+
+    /* Hero Image Box */
+    .hero-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-color);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .hero-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .hero-image {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .hero-caption {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Seções de Conteúdo */
+    .content-section {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
+    }
+
+    .content-section h2 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .grid-facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1rem;
+    }
+
+    .fact-card {
+      background: #fffcf7;
+      padding: 1.2rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .fact-card h3 {
+      font-size: 1rem;
+      color: var(--text-main);
+      margin-bottom: 0.4rem;
+    }
+
+    .fact-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Botões de Compartilhamento */
+    .share-container {
+      text-align: center;
+      padding: 1.5rem;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .share-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+    }
+
+    .social-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-share {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-share:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+
+    .btn-whatsapp { background-color: #25D366; }
+    .btn-twitter { background-color: #1DA1F2; }
+    .btn-facebook { background-color: #1877F2; }
+    .btn-copy { background-color: var(--primary); }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsividade */
+    @media (max-width: 600px) {
+      h1 { font-size: 2.2rem; }
+      .content-section { padding: 1.5rem; }
+      .social-buttons { flex-direction: column; }
+      .btn-share { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- Cabeçalho -->
+    <header>
+      <span class="badge">Redesign 2026</span>
+      <h1>pudim.com.br</h1>
+      <p class="subtitle">O monumento mais icônico e delicioso da web brasileira.</p>
+    </header>
+
+    <!-- Imagem do Pudim -->
+    <main class="hero-card">
+      <img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcT0l4Wbdh4Jb6mS_15g1CPNSunvbhfiIqpUXZkvWKm9sTewawMYYLkU2yu3yy6LEs7eZ4RHgCaGRFsyjIY" alt="Pudim de Leite Condensado com Calda de Caramelo" class="hero-image">
+      <p class="hero-caption">Um clássico da gastronomia e da história da internet nacional.</p>
+    </main>
+
+    <!-- História e Curiosidades -->
+    <section class="content-section">
+      <h2>🍮 História & Curiosidades</h2>
+      <p>O pudim de leite condensado é uma das sobremesas mais populares do Brasil, mas sua trajetória mistura tradição conventual europeia e a história da própria internet brasileira.</p>
+
+      <div class="grid-facts">
+        <article class="fact-card">
+          <h3>Origem Conventual</h3>
+          <p>Surgiu a partir do "Pudim do Abade", uma receita criada por um monge português no século XIX que levava açúcar, gemas e água.</p>
+        </article>
+
+        <article class="fact-card">
+          <h3>A Revolução da Lata</h3>
+          <p>No século XX, o surgimento do leite condensado no Brasil simplificou a receita, transformando-a no ícone cremoso que conhecemos hoje.</p>
+        </article>
+
+        <article class="fact-card">
+          <h3>Lenda da Internet</h3>
+          <p>Criado no ano 2000, o <em>pudim.com.br</em> permaneceu por décadas exibindo apenas uma foto de pudim e um e-mail, tornando-se um meme lendário.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Compartilhamento -->
+    <section class="share-container">
+      <p class="share-title">Espalhe a doçura nas redes sociais:</p>
+      <div class="social-buttons">
+        <a href="https://api.whatsapp.com/send?text=Confira%20o%20novo%20design%20do%20pudim.com.br!" target="_blank" class="btn-share btn-whatsapp">WhatsApp</a>
+        <a href="https://twitter.com/intent/tweet?text=O%20lend%C3%A1rio%20pudim.com.br%20de%20cara%20nova!" target="_blank" class="btn-share btn-twitter">X / Twitter</a>
+        <a href="https://www.facebook.com/sharer/sharer.php?u=https://pudim.com.br" target="_blank" class="btn-share btn-facebook">Facebook</a>
+        <button onclick="navigator.clipboard.writeText(window.location.href); alert('Link copiado!');" class="btn-share btn-copy">Copiar Link</button>
+      </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+      <p>Projeto de Redesign Acadêmico • Criado com HTML5 & CSS3</p>
+      <p>Desenvolvido por <strong>Seu Nome / Equipe</strong> — Hospedado no <a href="https://www.netlify.com/" target="_blank">Netlify</a></p>
+    </footer>
+
+  </div>
+
+</body>
+</html>
